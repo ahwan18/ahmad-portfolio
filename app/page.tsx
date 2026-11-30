@@ -1,9 +1,7 @@
 import { Hero } from "../components/Hero";
-import { About } from "../components/About";
-import { Skills } from "../components/Skills";
-import { Experience } from "../components/Experience";
-import { Leadership } from "../components/Leadership";
+import { FeaturedReleases } from "../components/FeaturedReleases";
 import { ProjectsShowcase } from "../components/ProjectsShowcase";
+import { ProfileSection } from "../components/ProfileSection";
 import { siteUrl } from "@/lib/site";
 
 const websiteJsonLd = {
@@ -22,11 +20,9 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
       />
       <Hero />
-      <About />
-      <Skills />
-      <Experience />
-      <Leadership />
+      <FeaturedReleases />
       <ProjectsShowcase />
+      <ProfileSection />
     </>
   );
 }

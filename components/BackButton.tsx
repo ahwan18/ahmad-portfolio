@@ -1,27 +1,22 @@
-"use client";
-
-import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
 
-export function BackButton() {
-  const router = useRouter();
+interface BackButtonProps {
+  href?: string;
+  label?: string;
+}
 
-  const handleBack = (e: React.MouseEvent) => {
-    // Check if there's history to go back to
-    // If we're in a browser and have window history, router.back() is usually smoother
-    if (typeof window !== "undefined" && window.history.length > 1) {
-      e.preventDefault();
-      router.back();
-    }
-  };
-
+export function BackButton({
+  href = "/#work",
+  label = "Back to selected work",
+}: BackButtonProps) {
   return (
-    <button 
-      onClick={handleBack}
-      className="inline-flex items-center gap-2 text-muted hover:text-foreground transition-colors mb-12 group"
+    <Link
+      href={href}
+      className="inline-flex w-fit items-center gap-2 text-[15px] font-semibold leading-[20px] text-accent-ink transition-colors duration-150 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
     >
-      <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> 
-      <span>Back to Portfolio</span>
-    </button>
+      <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+      <span>{label}</span>
+    </Link>
   );
 }

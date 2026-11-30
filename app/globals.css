@@ -2,61 +2,426 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ==========================================================================
+   Anti-Slop Design System Tokens (Synced with Figma: Mineral Paper / Carbon)
+   Zero border-radius, tone-stepped architectural fills, no resting shadows.
+   ========================================================================== */
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --card: #ffffff;
-  --card-foreground: #0f172a;
-  --border: #cbd5e1;
-  --accent: #0369a1;
-  --muted: #475569;
+  color-scheme: light dark;
+
+  /* Typography variables provided by next/font in app/layout.tsx */
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-barlow-condensed), var(--font-barlow), ui-sans-serif, sans-serif;
+
+  /* Light Mode — Mineral Paper */
+  --color-bg: #f1f1ee;
+  --color-surface: #e6e6e1;
+  --color-surface-alt: #dcdcd5;
+  --color-bg-hover: #dcdcd5;
+  --color-ink: #141413;
+  --color-muted: #595954;
+  --color-accent: #0055ff;
+  --color-accent-ink: #0044cc;
+  --color-field-invert: #141413;
+  --color-field-invert-ink: #f1f1ee;
+
+  /* Selected Releases architectural inversion chapter */
+  --color-chapter-featured-bg: #141413;
+  --color-chapter-featured-surface: #17191c;
+  --color-chapter-featured-ink: #f1f1ee;
+  --color-chapter-featured-muted: #b5b5ae;
+  --color-chapter-featured-accent: #4d8bff;
+
+  /* Monument Footer permanent closing chapter */
+  --color-chapter-footer-bg: #141413;
+  --color-chapter-footer-ink: #f1f1ee;
+  --color-chapter-footer-muted: #b5b5ae;
+  --color-chapter-footer-accent: #4d8bff;
+
+  /* Customizable Featured / Motion Tokens */
+  --reveal-distance: 14px;
+  --reveal-duration: 380ms;
+  --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Native browser UI theming */
+  scrollbar-color: var(--color-muted) var(--color-surface);
+  accent-color: var(--color-accent);
 }
 
-.dark {
-  --background: #030712;
-  --foreground: #f8fafc;
-  --card: #0b1220;
-  --card-foreground: #f8fafc;
-  --border: #334155;
-  --accent: #38bdf8;
-  --muted: #cbd5e1;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0e0f11;
+    --color-surface: #17191c;
+    --color-surface-alt: #202327;
+    --color-bg-hover: #202327;
+    --color-ink: #f1f1ee;
+    --color-muted: #a1a39e;
+    --color-accent: #4d8bff;
+    --color-accent-ink: #6ba0ff;
+    --color-field-invert: #f1f1ee;
+    --color-field-invert-ink: #141413;
+
+    --color-chapter-featured-bg: #15171b;
+    --color-chapter-featured-surface: #1c1f24;
+    --color-chapter-featured-ink: #f1f1ee;
+    --color-chapter-featured-muted: #a1a39e;
+    --color-chapter-featured-accent: #6ba0ff;
+
+    --color-chapter-footer-bg: #08090a;
+    --color-chapter-footer-ink: #f1f1ee;
+    --color-chapter-footer-muted: #a1a39e;
+    --color-chapter-footer-accent: #6ba0ff;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]),
+:root.light {
+  color-scheme: light;
+  --color-bg: #f1f1ee;
+  --color-surface: #e6e6e1;
+  --color-surface-alt: #dcdcd5;
+  --color-bg-hover: #dcdcd5;
+  --color-ink: #141413;
+  --color-muted: #595954;
+  --color-accent: #0055ff;
+  --color-accent-ink: #0044cc;
+  --color-field-invert: #141413;
+  --color-field-invert-ink: #f1f1ee;
+
+  --color-chapter-featured-bg: #141413;
+  --color-chapter-featured-surface: #17191c;
+  --color-chapter-featured-ink: #f1f1ee;
+  --color-chapter-featured-muted: #b5b5ae;
+  --color-chapter-featured-accent: #4d8bff;
+
+  --color-chapter-footer-bg: #141413;
+  --color-chapter-footer-ink: #f1f1ee;
+  --color-chapter-footer-muted: #b5b5ae;
+  --color-chapter-footer-accent: #4d8bff;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]),
+:root.dark {
+  color-scheme: dark;
+  --color-bg: #0e0f11;
+  --color-surface: #17191c;
+  --color-surface-alt: #202327;
+  --color-bg-hover: #202327;
+  --color-ink: #f1f1ee;
+  --color-muted: #a1a39e;
+  --color-accent: #4d8bff;
+  --color-accent-ink: #6ba0ff;
+  --color-field-invert: #f1f1ee;
+  --color-field-invert-ink: #141413;
+
+  --color-chapter-featured-bg: #15171b;
+  --color-chapter-featured-surface: #1c1f24;
+  --color-chapter-featured-ink: #f1f1ee;
+  --color-chapter-featured-muted: #a1a39e;
+  --color-chapter-featured-accent: #6ba0ff;
+
+  --color-chapter-footer-bg: #08090a;
+  --color-chapter-footer-ink: #f1f1ee;
+  --color-chapter-footer-muted: #a1a39e;
+  --color-chapter-footer-accent: #6ba0ff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-border: var(--border);
-  --color-accent: var(--accent);
-  --color-muted: var(--muted);
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-alt: var(--color-surface-alt);
+  --color-hover: var(--color-bg-hover);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --color-accent: var(--color-accent);
+  --color-accent-ink: var(--color-accent-ink);
+  --color-field-invert: var(--color-field-invert);
+  --color-field-invert-ink: var(--color-field-invert-ink);
+
+  --color-featured-bg: var(--color-chapter-featured-bg);
+  --color-featured-surface: var(--color-chapter-featured-surface);
+  --color-featured-ink: var(--color-chapter-featured-ink);
+  --color-featured-muted: var(--color-chapter-featured-muted);
+  --color-featured-accent: var(--color-chapter-featured-accent);
+
+  --color-footer-bg: var(--color-chapter-footer-bg);
+  --color-footer-ink: var(--color-chapter-footer-ink);
+  --color-footer-muted: var(--color-chapter-footer-muted);
+  --color-footer-accent: var(--color-chapter-footer-accent);
+
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
 }
 
 html {
   scroll-behavior: auto;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-section[id] {
-  scroll-margin-top: 6rem;
+::selection {
+  background-color: color-mix(in srgb, var(--color-accent) 22%, transparent);
+  color: var(--color-ink);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+section[id],
+footer[id] {
+  scroll-margin-top: 2rem;
+}
+
+/* ==========================================================================
+   Typography Helpers matching Figma Styles
+   ========================================================================== */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.type-hero-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.5rem, 6.2vw + 1.2rem, 7rem); /* 56px mobile -> 112px desktop */
+  line-height: 0.88;
+  letter-spacing: -0.028em;
+}
+
+.type-h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.5rem, 3.2vw + 1rem, 3.75rem); /* 40px -> 60px */
+  line-height: 1.1; /* >= 1.1 ensures descenders never clip */
+  letter-spacing: -0.023em;
+}
+
+.type-h2 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: clamp(2rem, 1.4vw + 1.4rem, 2.5rem); /* 32px -> 40px */
+  line-height: 1.1;
+  letter-spacing: -0.022em;
+}
+
+.type-h3 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1.5rem; /* 24px */
+  line-height: 1.25; /* 30px */
+  letter-spacing: -0.012em;
+}
+
+.type-card {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1.25rem; /* 20px */
+  line-height: 1.3; /* 26px */
+  letter-spacing: -0.01em;
+}
+
+.type-lead {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(1.0625rem, 0.8vw + 0.85rem, 1.375rem); /* 17px -> 22px */
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   Accessible Scroll & Stage Motion (Static visible fallback by default;
+   compositor-only opacity + transform opt-in when motion is preferred).
+   ========================================================================== */
+.reveal-card {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-card[data-reveal="pending"] {
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-distance), 0);
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .reveal-card[data-reveal="visible"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity var(--reveal-duration) var(--reveal-ease),
+      transform var(--reveal-duration) var(--reveal-ease);
+    transition-delay: var(--reveal-delay, 0ms);
   }
+
+  .stage-fade-enter {
+    animation: stageFade var(--reveal-duration) var(--reveal-ease) both;
+  }
+}
+
+@keyframes stageFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ==========================================================================
+   Tab Indicator & Theme Toggle CSS Branching
+   ========================================================================== */
+.tab-underline-item {
+  position: relative;
+}
+
+.tab-underline-item::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  border-block-end: 3px solid transparent;
+  transition: border-color 150ms ease;
+}
+
+.tab-underline-item[aria-selected="true"]::after {
+  border-block-end-color: var(--color-accent);
+}
+
+/* Theme toggle icon visibility keyed off meta / OS so SSR matches hydration */
+.theme-icon-moon {
+  display: none;
+}
+.theme-icon-sun {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])):not(.light) {
+    & .theme-icon-sun {
+      display: none;
+    }
+    & .theme-icon-moon {
+      display: block;
+    }
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-sun,
+:root.dark .theme-icon-sun {
+  display: none;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-moon,
+:root.dark .theme-icon-moon {
+  display: block;
+}
+
+/* ==========================================================================
+   Native Modal Navigation Drawer (<dialog> + scroll-snap swipe-to-dismiss)
+   ========================================================================== */
+.mobile-drawer {
+  --drawer-width: min(22rem, 84dvw, 100dvw - 24px);
+  --drawer-backdrop: 0;
+
+  inset: 0;
+  inline-size: 100dvw;
+  block-size: 100dvh;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.mobile-drawer::backdrop {
+  background: #08090a;
+  opacity: calc(var(--drawer-backdrop) * 0.62);
+}
+
+.mobile-drawer-scroller {
+  position: relative;
+  display: grid;
+  grid-template-columns: 100% var(--drawer-width);
+  inline-size: 100%;
+  block-size: 100svh;
+  overflow-x: scroll;
+  overflow-y: hidden;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.mobile-drawer-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-drawer-scroller {
+    scroll-behavior: smooth;
+  }
+}
+
+.mobile-drawer-spacer {
+  scroll-snap-align: start;
+  scroll-initial-target: nearest;
+}
+
+.mobile-drawer-sheet {
+  display: flex;
+  flex-direction: column;
+  block-size: 100svh;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  overflow-y: auto;
+  scroll-snap-align: end;
+  scrollbar-width: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @property --drawer-backdrop {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+  }
+
+  .mobile-drawer {
+    timeline-scope: --drawer-fade;
+    animation: fade-drawer-backdrop linear both;
+    animation-timeline: --drawer-fade;
+  }
+
+  .mobile-drawer-scroller {
+    scroll-timeline: --drawer-fade x;
+  }
+
+  @keyframes fade-drawer-backdrop {
+    0% {
+      --drawer-backdrop: 0;
+    }
+    100% {
+      --drawer-backdrop: 1;
+    }
+  }
+}
+
+/* ==========================================================================
+   Horizontal Filter Tab Strip Scrollbar Hiding + Edge Masks
+   ========================================================================== */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

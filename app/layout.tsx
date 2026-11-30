@@ -1,12 +1,28 @@
 import type { Metadata } from "next";
+import { Barlow, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "../components/ThemeProvider";
 import { Navbar } from "../components/Navbar";
+import { Footer } from "../components/Footer";
 import { getAbsoluteUrl, siteUrl } from "@/lib/site";
+
+const barlow = Barlow({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-barlow",
+  display: "swap",
+});
+
+const barlowCondensed = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-barlow-condensed",
+  display: "swap",
+});
 
 const siteName = "Ahmad Kurniawan Ibrahim";
 const siteDescription =
-  "Software Engineer Enthusiast & Apple Developer Academy Alumnus specializing in iOS, Web Development, and Full-stack systems. Discover my projects like DreamRank, HUEMEN, and SIRAJ.";
+  "Software Engineering student at STIKOM EL-RAHMA and Apple Developer Academy alumnus shipping iOS, Android, and full-stack web products.";
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -17,9 +33,11 @@ const personJsonLd = {
     "@type": "CollegeOrUniversity",
     name: "STIKOM EL-RAHMA",
   },
-  knowsAbout: ["SwiftUI", "Next.js", "Node.js"],
+  knowsAbout: ["SwiftUI", "Next.js", "Node.js", "Kotlin", "TypeScript"],
   url: siteUrl,
 };
+
+const themeInitScript = `try{var s=localStorage.getItem("color-scheme");var m=document.querySelector('meta[name="color-scheme"]');var d=document.documentElement;if(s==="dark"||s==="light"){if(m)m.content=s;d.classList.remove("light","dark");d.classList.add(s);}else{if(m)m.content="light dark";var sys=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.classList.remove("light","dark");d.classList.add(sys);}}catch{}`;
 
 export const metadata: Metadata = {
   applicationName: siteName,
@@ -28,7 +46,7 @@ export const metadata: Metadata = {
   },
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Ahmad Kurniawan Ibrahim | Software Engineer Enthusiast",
+    default: "Ahmad Kurniawan Ibrahim | Software Engineer",
     template: "%s | Ahmad Kurniawan Ibrahim",
   },
   description: siteDescription,
@@ -49,7 +67,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName,
-    title: "Ahmad Kurniawan Ibrahim | Software Engineer Enthusiast",
+    title: "Ahmad Kurniawan Ibrahim | Software Engineer",
     description: siteDescription,
     images: [
       {
@@ -62,7 +80,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ahmad Kurniawan Ibrahim | Software Engineer Enthusiast",
+    title: "Ahmad Kurniawan Ibrahim | Software Engineer",
     description: siteDescription,
     images: [getAbsoluteUrl("/twitter-image")],
   },
@@ -74,19 +92,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className="min-h-screen antialiased bg-background text-foreground">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${barlow.variable} ${barlowCondensed.variable} min-h-screen antialiased`}
+    >
       <head>
+        <meta name="color-scheme" content="light dark" />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body className="min-h-screen flex flex-col selection:bg-accent/25 bg-background text-foreground transition-colors duration-200">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+      <body className="min-h-screen flex flex-col bg-bg text-ink">
+        <ThemeProvider>
           <Navbar />
-          <main className="flex-1 flex flex-col">
-            {children}
-          </main>
+          <main className="flex-1 flex flex-col">{children}</main>
+          <Footer />
         </ThemeProvider>
       </body>
     </html>

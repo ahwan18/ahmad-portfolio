@@ -1,76 +1,215 @@
-import { ArrowRight, BriefcaseBusiness, Download, Mail } from "lucide-react";
+"use client";
 
-const roleBadges = [
-  "iOS Developer",
-  "Next.js Developer",
-  "Full-stack Developer",
-  "Open to Internship",
-];
-
-const highlights = [
-  { value: "9", label: "Featured builds" },
-  { value: "App Store", label: "Published iOS app" },
-  { value: "3.87", label: "Current GPA" },
-];
+import { ArrowRight } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { useRef, useState } from "react";
+import { featuredProjects } from "@/data/projects";
 
 export function Hero() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const desktopTabsRef = useRef<(HTMLButtonElement | null)[]>([]);
+  const mobileTabsRef = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const activeProject = featuredProjects[activeIndex] ?? featuredProjects[0];
+
+  const handleKeyDown = (
+    event: React.KeyboardEvent<HTMLButtonElement>,
+    index: number,
+    orientation: "vertical" | "horizontal"
+  ) => {
+    const prevKey = orientation === "vertical" ? "ArrowUp" : "ArrowLeft";
+    const nextKey = orientation === "vertical" ? "ArrowDown" : "ArrowRight";
+
+    let targetIndex: number | null = null;
+    if (event.key === nextKey) {
+      targetIndex = (index + 1) % featuredProjects.length;
+    } else if (event.key === prevKey) {
+      targetIndex = (index - 1 + featuredProjects.length) % featuredProjects.length;
+    } else if (event.key === "Home") {
+      targetIndex = 0;
+    } else if (event.key === "End") {
+      targetIndex = featuredProjects.length - 1;
+    }
+
+    if (targetIndex !== null) {
+      event.preventDefault();
+      setActiveIndex(targetIndex);
+      const list = orientation === "vertical" ? desktopTabsRef.current : mobileTabsRef.current;
+      list[targetIndex]?.focus();
+    }
+  };
+
   return (
-    <section id="home" className="relative flex min-h-[88vh] flex-col items-center justify-center px-6 pb-14 pt-28">
-      <div className="container mx-auto flex max-w-6xl flex-col items-center text-center">
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-semibold text-foreground shadow-sm shadow-black/5">
-          <BriefcaseBusiness className="h-4 w-4 text-accent" aria-hidden="true" />
-          Apple Developer Academy Alumnus
-        </div>
+    <section
+      id="home"
+      className="mx-auto w-full max-w-[1440px] px-4 pt-3 pb-12 md:px-8 md:pt-7 md:pb-20"
+    >
+      <h1 className="type-hero-display text-ink">
+        Ahmad Kurniawan
+        <br />
+        Ibrahim
+      </h1>
 
-        <h1 className="mb-6 max-w-5xl text-5xl font-semibold tracking-tighter text-foreground md:text-7xl lg:text-8xl">
-          Ahmad <br className="md:hidden" />
-          <span className="text-muted">Kurniawan Ibrahim</span>
-        </h1>
-
-        <p className="mx-auto mb-7 max-w-3xl text-lg leading-relaxed text-muted md:text-2xl">
-          Software Engineering student building iOS, Android, and web products with a practical product mindset: ship, validate, and improve.
+      <div className="mt-4 grid grid-cols-1 gap-y-[18px] md:mt-9 lg:grid-cols-[440px_minmax(0,1fr)] lg:grid-rows-[auto_auto_1fr] lg:gap-x-10 lg:gap-y-6 xl:grid-cols-[540px_minmax(0,1fr)]">
+        {/* Intro statement */}
+        <p className="type-lead max-w-[520px] text-muted lg:col-start-1 lg:row-start-1">
+          Software Engineering student at STIKOM EL-RAHMA and Apple Developer Academy
+          alumnus shipping iOS, Android, and full-stack web products.
         </p>
 
-        <div className="mb-10 flex flex-wrap justify-center gap-2.5">
-          {roleBadges.map((badge) => (
-            <span key={badge} className="rounded-full border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground">
-              {badge}
-            </span>
-          ))}
+        {/* Stage Switcher: vertical StageTabs on desktop, horizontal underline tabs on mobile */}
+        <div className="order-4 lg:order-none lg:col-start-1 lg:row-start-2">
+          {/* Desktop vertical StageTabs */}
+          <div
+            role="tablist"
+            aria-label="Featured showcase selector"
+            aria-orientation="vertical"
+            className="hidden flex-col gap-1 md:flex"
+          >
+            {featuredProjects.map((project, index) => {
+              const isSelected = index === activeIndex;
+              return (
+                <button
+                  key={project.id}
+                  ref={(el) => {
+                    desktopTabsRef.current[index] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`hero-desktop-tab-${project.slug}`}
+                  aria-selected={isSelected}
+                  aria-controls={`hero-stage-panel-${project.slug}`}
+                  tabIndex={isSelected ? 0 : -1}
+                  onClick={() => setActiveIndex(index)}
+                  onKeyDown={(e) => handleKeyDown(e, index, "vertical")}
+                  className={`flex w-full items-center gap-3 pl-3.5 pr-4 py-3 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                    isSelected
+                      ? "bg-surface text-ink"
+                      : "bg-transparent text-muted hover:bg-surface/60 hover:text-ink"
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`h-7 w-1 shrink-0 transition-colors duration-150 ${
+                      isSelected ? "bg-accent" : "bg-surface-alt"
+                    }`}
+                  />
+                  <span className="min-w-0 flex-1">
+                    <span
+                      className={`block truncate text-[15px] font-semibold leading-[20px] ${
+                        isSelected ? "text-ink" : "text-muted"
+                      }`}
+                    >
+                      {project.title}
+                    </span>
+                    <span className="mt-0.5 block truncate text-[14px] font-medium leading-[20px] text-muted">
+                      {project.stageMeta ?? project.platformMeta}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Mobile single-row horizontal tabs */}
+          <div
+            role="tablist"
+            aria-label="Featured showcase selector"
+            aria-orientation="horizontal"
+            className="flex items-start gap-4 overflow-x-auto no-scrollbar md:hidden"
+          >
+            {featuredProjects.map((project, index) => {
+              const isSelected = index === activeIndex;
+              return (
+                <button
+                  key={project.id}
+                  ref={(el) => {
+                    mobileTabsRef.current[index] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`hero-mobile-tab-${project.slug}`}
+                  aria-selected={isSelected}
+                  aria-controls={`hero-stage-panel-${project.slug}`}
+                  tabIndex={isSelected ? 0 : -1}
+                  onClick={() => setActiveIndex(index)}
+                  onKeyDown={(e) => handleKeyDown(e, index, "horizontal")}
+                  className={`tab-underline-item flex-none px-1 pt-2 pb-2.5 text-[15px] font-semibold leading-[20px] whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                    isSelected ? "text-ink" : "text-muted hover:text-ink"
+                  }`}
+                >
+                  {project.title}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
-          <a
-            href="#projects"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-7 py-3.5 font-semibold text-background hover:bg-accent hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        {/* Actions: placed before switcher on mobile for instant action above the fold */}
+        <div className="order-3 flex flex-col items-start gap-4 md:flex-row md:flex-wrap md:items-center md:gap-6 lg:order-none lg:col-start-1 lg:row-start-3">
+          <Link
+            href={`/projects/${activeProject.slug}`}
+            className="inline-flex w-full items-center justify-center gap-2.5 bg-accent px-6 py-3.5 text-[15px] font-semibold leading-[20px] text-field-invert-ink transition-opacity duration-150 hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:w-auto"
           >
-            View Projects
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-          <a
-            href="/ahmad-kurniawan-ibrahim-cv.pdf"
-            download
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card px-7 py-3.5 font-semibold text-foreground hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-          >
-            <Download className="h-4 w-4" aria-hidden="true" />
-            Download Resume
-          </a>
-          <a
-            href="mailto:ahmadkurniawanibrahim@gmail.com"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-background px-7 py-3.5 font-semibold text-foreground hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-          >
-            <Mail className="h-4 w-4" aria-hidden="true" />
-            Contact Me
-          </a>
+            <span>Read {activeProject.title} case study</span>
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </Link>
+
+          <div className="flex items-center gap-5 md:gap-6">
+            <a
+              href="/ahmad-kurniawan-ibrahim-cv.pdf"
+              download
+              className="text-[15px] font-semibold leading-[20px] text-ink transition-colors duration-150 hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            >
+              Download CV
+            </a>
+            <a
+              href="https://github.com/ahwan18"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[15px] font-semibold leading-[20px] text-muted transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            >
+              GitHub
+            </a>
+          </div>
         </div>
 
-        <div className="mt-14 grid w-full max-w-3xl grid-cols-1 gap-3 sm:grid-cols-3">
-          {highlights.map((item) => (
-            <div key={item.label} className="rounded-3xl border border-border bg-card p-5 text-left shadow-sm shadow-black/5">
-              <p className="text-2xl font-semibold tracking-tight text-foreground">{item.value}</p>
-              <p className="mt-1 text-sm font-medium text-muted">{item.label}</p>
-            </div>
-          ))}
+        {/* Active Stage Visual Panel */}
+        <div className="order-5 lg:order-none lg:col-start-2 lg:row-start-1 lg:row-span-3">
+          <div
+            key={activeProject.slug}
+            role="tabpanel"
+            id={`hero-stage-panel-${activeProject.slug}`}
+            aria-labelledby={`hero-desktop-tab-${activeProject.slug}`}
+            className="stage-fade-enter flex flex-col gap-2.5 md:gap-3"
+          >
+            <Link
+              href={`/projects/${activeProject.slug}`}
+              className="group relative block aspect-[16/9] w-full overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent xl:h-[448px] xl:aspect-auto"
+              style={{ backgroundColor: activeProject.imageMountBg ?? "#17191c" }}
+              aria-label={`Open ${activeProject.title} case study`}
+            >
+              {activeProject.image && (
+                <Image
+                  src={activeProject.image}
+                  alt={`${activeProject.title} product showcase`}
+                  fill
+                  loading={activeIndex === 0 ? "eager" : undefined}
+                  fetchPriority={activeIndex === 0 ? "high" : undefined}
+                  sizes="(min-width: 1024px) 58vw, 95vw"
+                  className={
+                    activeProject.imageFit === "contain"
+                      ? "object-contain p-4 md:p-8"
+                      : "object-cover"
+                  }
+                />
+              )}
+            </Link>
+            <p className="text-[14px] font-medium leading-[20px] text-muted">
+              {activeProject.stageCaption ?? activeProject.objective}
+            </p>
+          </div>
         </div>
       </div>
     </section>

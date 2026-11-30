@@ -1,31 +1,22 @@
 "use client";
-import { useTheme } from "next-themes";
-import { useSyncExternalStore } from "react";
-import { Moon, Sun } from "lucide-react";
 
-const subscribe = () => () => {};
+import { Moon, Sun } from "lucide-react";
+import { useTheme } from "./ThemeProvider";
 
 export function ThemeToggle() {
-  const { resolvedTheme, setTheme } = useTheme();
-  const mounted = useSyncExternalStore(subscribe, () => true, () => false);
-
-  if (!mounted) {
-    return <div className="w-10 h-10" />;
-  }
-
-  const isDark = resolvedTheme === "dark";
+  const { resolvedTheme, toggleTheme } = useTheme();
+  const actionLabel =
+    resolvedTheme === "dark" ? "Switch to light theme" : "Switch to dark theme";
 
   return (
     <button
-      onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="flex items-center justify-center w-10 h-10 rounded-full border border-border bg-card text-foreground hover:border-accent hover:text-accent transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-      aria-label="Toggle Theme"
+      type="button"
+      onClick={toggleTheme}
+      className="inline-flex h-10 w-10 items-center justify-center text-ink transition-colors duration-150 hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      aria-label={actionLabel}
     >
-      {isDark ? (
-        <Moon className="w-5 h-5" aria-hidden="true" />
-      ) : (
-        <Sun className="w-5 h-5" aria-hidden="true" />
-      )}
+      <Sun className="theme-icon-sun h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
+      <Moon className="theme-icon-moon h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
     </button>
   );
 }
